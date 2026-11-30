@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4ade80">
+    <title>UTC - App Estudiantil</title>
+    <style>
+        :root {
+            --gradient-start: #d4e117;
+            --gradient-end: #4ade80;
+            --text-dark: #374151;
+            --text-muted: #6b7280;
+            --input-bg: #e5e7eb;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 412px;
+            height: 844px;
+            background-color: var(--white);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* En celular real ocupa el 100% sin bordes redondeados externos */
+        @media (max-width: 480px) {
+            body {
+                background: var(--white);
+                align-items: flex-start;
+            }
+            .phone-container {
+                max-width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        .phone-container::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        .header-bg {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            padding: 3rem 1.5rem 3.5rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            position: relative;
+        }
+
+        .header-bg.short {
+            padding: 1.8rem 1.5rem 1rem 1.5rem;
+            background: transparent;
+        }
+
+        .header-bg.short .brand-title {
+            color: #16a34a;
+        }
+        
+        .header-bg.short .screen-title {
+            color: var(--text-dark);
+            margin-top: 0.3rem;
+        }
+
+        .brand-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #15803d;
+            letter-spacing: 1px;
+        }
+
+        .screen-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 0.8rem;
+            text-transform: capitalize;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 1.8rem;
+            left: 1.5rem;
+            background: var(--input-bg);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+
+        .top-icons {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            position: absolute;
+            width: 100%;
+            top: 105px;
+            left: 0;
+            z-index: 10;
+        }
+
+        .icon-btn {
+            font-size: 1.4rem;
+            color: #16a34a;
+            cursor: pointer;
+            background: rgba(255,255,255,0.85);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .screen-content {
+            padding: 1.5rem 2rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-text {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+            color: var(--text-dark);
+        }
+
+        .input-group {
+            margin-bottom: 1.1rem;
+            width: 100%;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            margin-left: 0.6rem;
+            color: var(--text-dark);
+            text-transform: capitalize;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper .icon {
+            position: absolute;
+            left: 1.2rem;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        .main-input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            padding-left: calc(1rem + 22px);
+            background-color: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .main-input:focus {
+            border-color: var(--gradient-end);
+            background-color: #f9fafb;
+        }
+
+        .main-input.no-icon {
+            padding-left: 1.2rem;
+        }
+
+        .forgot-password, .change-view-link {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-top: 0.5rem;
+            margin-bottom: 1.2rem;
+            cursor: pointer;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            border: none;
+            padding: 0.95rem;
+            border-radius: 50px;
+            color: #1f2937;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+            margin-top: auto;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            transition: transform 0.1s;
+        }
+
+        .btn-gradient:active, .btn-gray:active {
+            transform: scale(0.98);
+        }
+
+        .btn-gray {
+            background-color: var(--input-bg);
+            border: none;
+            padding: 0.9rem;
+            border-radius: 50px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            margin-top: auto;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .file-upload-box {
+            background-color: var(--input-bg);
+            border-radius: 50px;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .file-upload-box span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .file-upload-box input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .preview-box {
+            margin-top: 0.7rem;
+            width: 100%;
+            max-height: 120px;
+            border-radius: 14px;
+            overflow: hidden;
+            display: none;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+        }
+
+        .preview-box img {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        .specialty-card {
+            background-color: var(--input-bg);
+            border-radius: 24px;
+            padding: 1.2rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .specialty-title { font-weight: 700; margin-bottom: 0.4rem; }
+        .specialty-list { list-style: none; }
+        .specialty-item { 
+            padding: 0.4rem 0.6rem; 
+            cursor: pointer; 
+            font-weight: 600; 
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+        .specialty-item:hover { background: rgba(74, 222, 128, 0.2); }
+        .specialty-item.selected {
+            background: #16a34a;
+            color: white;
+        }
+
+        .summary-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .summary-row {
+            margin-bottom: 0.6rem;
+            border-bottom: 1px dashed #e5e7eb;
+            padding-bottom: 0.4rem;
+        }
+        .summary-row strong {
+            color: #16a34a;
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+        }
+
+        .decor-circle {
+            position: absolute;
+            background: rgba(74, 222, 128, 0.35);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .circle-1 { width: 20px; height: 20px; top: 15%; left: 8%; }
+        .circle-2 { width: 25px; height: 25px; bottom: 30%; right: 5%; }
+        .circle-3 { width: 30px; height: 30px; bottom: 8%; left: 8%; }
+        .circle-4 { width: 90px; height: 90px; bottom: -20px; right: -20px; background: rgba(74, 222, 128, 0.5); }
+
+        .app-screen { display: none; flex-direction: column; height: 100%; }
+        .app-screen.active { display: flex; }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="decor-circle circle-1"></div>
+        <div class="decor-circle circle-2"></div>
+        <div class="decor-circle circle-3"></div>
+        <div class="decor-circle circle-4"></div>
+
+        <!-- PANTALLA 1: INICIO DE SESIÓN -->
+        <div id="screen-login" class="app-screen active">
+            <div class="header-bg">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title">Inicio de Sesión</div>
+            </div>
+            <div class="top-icons">
+                <span class="icon-btn" onclick="alert('App Móvil UTC v1.0 - Proyecto Escolar')">⚙️</span>
+                <span class="icon-btn" onclick="navigateTo('screen-summary')">☰</span>
+            </div>
+            <div class="screen-content">
+                <div class="welcome-text">¡Bienvenido!</div>
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <span class="icon">✉</span>
+                        <input type="email" id="login-email" class="main-input" placeholder="alumno@utc.edu.mx" value="alumno@utc.edu.mx">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <span class="icon">🔑</span>
+                        <input type="password" id="login-pass" class="main-input" placeholder="Contraseña" value="123456">
+                    </div>
+                </div>
+                <div class="forgot-password" onclick="alert('Se ha enviado un enlace de recuperación a tu correo institucional.')">¿Olvidaste tu contraseña?</div>
+                <button class="btn-gradient" onclick="iniciarSesion()">Iniciar sesión</button>
+                <div class="change-view-link" onclick="navigateTo('screen-register')">¿Aún no tienes una cuenta? Únete aquí</div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 2: REGISTRO -->
+        <div id="screen-register" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-login')">←</button>
+            <div class="header-bg short">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title">Registro</div>
+            </div>
+            <div class="screen-content">
+                <div class="input-group"><label>Nombre completo</label><input type="text" data-save="nombre" class="main-input no-icon" placeholder="Ej: Carlos Mendoza"></div>
+                <div class="input-group"><label>Fecha de nacimiento</label><input type="date" data-save="nacimiento" class="main-input no-icon"></div>
+                <div class="input-group"><label>Correo electrónico</label><input type="email" data-save="correo" class="main-input no-icon" placeholder="correo@utc.edu.mx"></div>
+                <div class="input-group"><label>Usuario / Matrícula</label><input type="text" data-save="usuario" class="main-input no-icon" placeholder="24040123"></div>
+                <div class="input-group"><label>Contraseña</label><input type="password" data-save="password" class="main-input no-icon" placeholder="••••••••"></div>
+                <button class="btn-gradient" onclick="navigateTo('screen-profile-1')">Registrar cuenta</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: PERFIL 1 (ACTA) -->
+        <div id="screen-profile-1" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-register')">←</button>
+            <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Perfil (1/2)</div></div>
+            <div class="screen-content">
+                <div class="input-group"><label>Confirmar nombre completo</label><input type="text" data-save="nombre" class="main-input no-icon" placeholder="Juan Pérez"></div>
+                <div class="input-group"><label>Número de teléfono</label><input type="tel" data-save="telefono" class="main-input no-icon" placeholder="844 123 4567"></div>
+                <div class="input-group">
+                    <label>Acta de nacimiento</label>
+                    <div class="file-upload-box">
+                        <span id="label-acta">Subir archivo...</span>
+                        <span>📎</span>
+                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-acta', 'label-acta')">
+                    </div>
+                    <div id="preview-acta" class="preview-box"></div>
+                </div>
+                <button class="btn-gray" onclick="navigateTo('screen-profile-2')">CONTINUAR</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 4: PERFIL 2 (INE / CURP) -->
+        <div id="screen-profile-2" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-profile-1')">←</button>
+            <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Perfil (2/2)</div></div>
+            <div class="screen-content">
+                <div class="input-group">
+                    <label>INE (Identificación)</label>
+                    <div class="file-upload-box">
+                        <span id="label-ine">Subir imagen...</span>
+                        <span>🪪</span>
+                        <input type="file" accept="image/*" onchange="previewFile(this, 'preview-ine', 'label-ine')">
+                    </div>
+                    <div id="preview-ine" class="preview-box"></div>
+                </div>
+                <div class="input-group">
+                    <label>CURP</label>
+                    <div class="file-upload-box">
+                        <span id="label-curp">Subir archivo...</span>
+                        <span>📄</span>
+                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-curp', 'label-curp')">
+                    </div>
+                    <div id="preview-curp" class="preview-box"></div>
+                </div>
+                <button class="btn-gray" onclick="navigateTo('screen-academic')">CONTINUAR</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 5: FORMACIÓN ACADÉMICA -->
+        <div id="screen-academic" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-profile-2')">←</button>
+            <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Formación Académica</div></div>
+            <div class="screen-content">
+                <div class="input-group"><label>Preparatoria</label><input type="text" data-save="prepa" class="main-input no-icon" placeholder="Ej: CBTis 97 / CECyTEC"></div>
+                <div class="input-group"><label>Generación Prepa</label><input type="text" data-save="gen_prepa" class="main-input no-icon" placeholder="Ej: 2021-2024"></div>
+                <div class="input-group">
+                    <label>Certificado Preparatoria</label>
+                    <div class="file-upload-box"><span id="label-cert1">Subir .jpg / .pdf</span><span>🎓</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-cert1', 'label-cert1')"></div>
+                    <div id="preview-cert1" class="preview-box"></div>
+                </div>
+                <div class="input-group"><label>Universidad</label><input type="text" data-save="universidad" class="main-input no-icon" value="Universidad Tecnológica de Coahuila"></div>
+                <div class="input-group"><label>Nivel: TSU, ING, MAESTRÍA</label><input type="text" data-save="nivel" class="main-input no-icon" placeholder="Ej: TSU / Ingeniería"></div>
+                <button class="btn-gradient" onclick="navigateTo('screen-extracurricular')">Guardar y Continuar</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 6: EXTRACURRICULAR -->
+        <div id="screen-extracurricular" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-academic')">←</button>
+            <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title" style="font-size: 1.4rem;">Formación Extracurricular</div></div>
+            <div class="screen-content">
+                <div class="input-group"><label>Cursos</label><input type="text" data-save="cursos" class="main-input no-icon" placeholder="Ej: Desarrollo Web, Excel Avanzado"></div>
+                <div class="input-group"><label>Congresos</label><input type="text" data-save="congresos" class="main-input no-icon" placeholder="Ej: Congreso Internacional TI"></div>
+                <div class="input-group"><label>Conferencias</label><input type="text" data-save="conferencias" class="main-input no-icon"></div>
+                <div class="input-group">
+                    <label>Constancia / Certificado</label>
+                    <div class="file-upload-box"><span id="label-extracert">Subir archivo</span><span>📜</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-extracert', 'label-extracert')"></div>
+                    <div id="preview-extracert" class="preview-box"></div>
+                </div>
+                <button class="btn-gray" onclick="navigateTo('screen-experience')">CONTINUAR</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 7: EXPERIENCIA LABORAL -->
+        <div id="screen-experience" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-extracurricular')">←</button>
+            <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Experiencia Laboral</div></div>
+            <div class="screen-content">
+                <div class="input-group"><label>Empresa</label><input type="text" data-save="empresa" class="main-input no-icon" placeholder="Nombre de la empresa"></div>
+                <div class="input-group"><label>Período de trabajo</label><input type="text" data-save="periodo" class="main-input no-icon" placeholder="Ej: Ene 2025 - Sep 2026"></div>
+                <div class="input-group"><label>Puesto o rol</label><input type="text" data-save="puesto" class="main-input no-icon" placeholder="Ej: Desarrollador Jr / Practicante"></div>
+                <button class="btn-gray" onclick="navigateTo('screen-projects')">CONTINUAR</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 8: PROYECTOS Y PRÁCTICAS -->
+        <div id="screen-projects" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-experience')">←</button>
+            <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Proyectos y Prácticas</div></div>
+            <div class="screen-content">
+                <div class="input-group"><label>Práctica / Estadía realizada</label><input type="text" data-save="practica" class="main-input no-icon" placeholder="Nombre del proyecto"></div>
+                <div class="input-group"><label>Descripción de la práctica</label><input type="text" data-save="desc_practica" class="main-input no-icon" placeholder="Breve resumen..."></div>
+                <div class="input-group">
+                    <label>Evidencias</label>
+                    <div class="file-upload-box"><span id="label-evidence">Subir evidencia</span><span>📸</span><input type="file" onchange="previewFile(this, 'preview-evidence', 'label-evidence')"></div>
+                    <div id="preview-evidence" class="preview-box"></div>
+                </div>
+                <button class="btn-gray" onclick="navigateTo('screen-skills')">CONTINUAR</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 9: HABILIDADES Y ESPECIALIDAD -->
+        <div id="screen-skills" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-projects')">←</button>
+            <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Especialidad</div></div>
+            <div class="screen-content">
+                <div class="input-group"><label>Habilidades técnicas</label><input type="text" data-save="habilidades" class="main-input no-icon" placeholder="Ej: HTML, CSS, JS, Python"></div>
+                <div class="input-group">
+                    <label>Selecciona tu carrera / área</label>
+                    <div class="specialty-card">
+                        <div class="specialty-title">Carreras UTC:</div>
+                        <ul class="specialty-list">
+                            <li class="specialty-item" onclick="selectSpecialty(this)">Desarrollo de Software Multiplataforma</li>
+                            <li class="specialty-item" onclick="selectSpecialty(this)">Entornos Virtuales y Negocios Digitales</li>
+                            <li class="specialty-item" onclick="selectSpecialty(this)">Infraestructura de Redes Digitales</li>
+                            <li class="specialty-item" onclick="selectSpecialty(this)">Mecatrónica / Automatización</li>
+                            <li class="specialty-item" onclick="selectSpecialty(this)">Procesos Industriales</li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="btn-gradient" onclick="finalizarRegistro()">Finalizar y Ver Perfil</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 10: RESUMEN / CREDENCIAL DIGITAL -->
+        <div id="screen-summary" class="app-screen">
+            <div class="header-bg" style="padding: 2rem 1.5rem;">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title" style="font-size: 1.3rem;">Perfil del Estudiante</div>
+            </div>
+            <div class="screen-content">
+                <div class="summary-card" id="summary-container">
+                    <!-- Se llena automáticamente con los datos guardados -->
+                </div>
+                <button class="btn-gradient" onclick="navigateTo('screen-register')">Editar Datos</button>
+                <button class="btn-gray" onclick="cerrarSesion()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Guardar automáticamente cada vez que el usuario escribe en un input
+        document.querySelectorAll('[data-save]').forEach(input => {
+            const key = 'utc_' + input.getAttribute('data-save');
+            // Cargar valor previo si existe
+            if (localStorage.getItem(key)) {
+                input.value = localStorage.getItem(key);
+            }
+            // Guardar al escribir
+            input.addEventListener('input', () => {
+                localStorage.setItem(key, input.value);
+            });
+        });
+
+        // Cambiar de pantalla
+        function navigateTo(screenId) {
+            document.querySelectorAll('.app-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+                document.querySelector('.phone-container').scrollTop = 0;
+            }
+            if (screenId === 'screen-summary') {
+                cargarResumen();
+            }
+        }
+
+        function iniciarSesion() {
+            const email = document.getElementById('login-email').value;
+            if (!email) {
+                alert("Por favor ingresa tu correo.");
+                return;
+            }
+            // Si ya tiene datos guardados, va directo al perfil; si no, al registro
+            if (localStorage.getItem('utc_nombre')) {
+                navigateTo('screen-summary');
+            } else {
+                navigateTo('screen-register');
+            }
+        }
+
+        // Vista previa de archivos subidos desde celular o PC
+        function previewFile(input, previewBoxId, labelId) {
+            const previewBox = document.getElementById(previewBoxId);
+            const labelText = document.getElementById(labelId);
+            const file = input.files[0];
+
+            if (file) {
+                labelText.innerText = file.name.length > 22 ? file.name.substring(0, 19) + "..." : file.name;
+                labelText.style.color = "#16a34a";
+                labelText.style.fontWeight = "700";
+
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewBox.innerHTML = `<img src="${e.target.result}" alt="Vista previa">`;
+                        previewBox.style.display = "block";
+                    }
+                    reader.readAsDataURL(file);
+                } else {
+                    previewBox.innerHTML = `<div style="padding: 12px; font-size: 0.85rem; color: #16a34a; font-weight:bold; text-align:center;">📄 ${file.name} cargado</div>`;
+                    previewBox.style.display = "block";
+                }
+            }
+        }
+
+        // Seleccionar especialidad
+        function selectSpecialty(element) {
+            element.parentElement.querySelectorAll('.specialty-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            localStorage.setItem('utc_especialidad', element.innerText);
+        }
+
+        function finalizarRegistro() {
+            alert("¡Registro completado y guardado en el dispositivo!");
+            navigateTo('screen-summary');
+        }
+
+        function cargarResumen() {
+            const container = document.getElementById('summary-container');
+            const getVal = (k, def = 'No especificado') => localStorage.getItem('utc_' + k) || def;
+            
+            container.innerHTML = `
+                <div class="summary-row"><strong>Nombre</strong>${getVal('nombre', 'Estudiante UTC')}</div>
+                <div class="summary-row"><strong>Matrícula / Usuario</strong>${getVal('usuario')}</div>
+                <div class="summary-row"><strong>Correo</strong>${getVal('correo')}</div>
+                <div class="summary-row"><strong>Teléfono</strong>${getVal('telefono')}</div>
+                <div class="summary-row"><strong>Universidad / Nivel</strong>${getVal('universidad')} (${getVal('nivel')})</div>
+                <div class="summary-row"><strong>Especialidad</strong>${getVal('especialidad')}</div>
+                <div class="summary-row"><strong>Habilidades</strong>${getVal('habilidades')}</div>
+                <div class="summary-row" style="border:none;"><strong>Proyecto / Estadía</strong>${getVal('practica')}</div>
+            `;
+        }
+
+        function cerrarSesion() {
+            navigateTo('screen-login');
+        }
+    </script>
+</body>
+</html>
