@@ -210,6 +210,24 @@
             padding-left: 1.2rem;
         }
 
+        .main-textarea {
+            width: 100%;
+            padding: 0.8rem 1.1rem;
+            background-color: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            outline: none;
+            resize: none;
+            min-height: 70px;
+        }
+
+        .main-textarea:focus {
+            border-color: var(--gradient-end);
+            background-color: #f9fafb;
+        }
+
         .forgot-password, .change-view-link {
             text-align: center;
             font-size: 0.82rem;
@@ -415,6 +433,86 @@
             color: var(--text-muted);
         }
 
+        /* Estilos gestor de imágenes (Agregar, Editar, Eliminar) */
+        .add-image-box {
+            background: #f9fafb;
+            border: 1.5px dashed #4ade80;
+            border-radius: 22px;
+            padding: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .add-image-box h4 {
+            font-size: 0.9rem;
+            color: #15803d;
+            margin-bottom: 0.75rem;
+        }
+
+        .image-gallery-card {
+            background: #ffffff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 0.95rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+
+        .image-gallery-card img {
+            width: 100%;
+            max-height: 190px;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 0.65rem;
+        }
+
+        .img-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .img-card-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+        }
+
+        .img-actions-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-img-action {
+            flex: 1;
+            border: none;
+            padding: 0.5rem 0.4rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-img-edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .btn-img-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-img-download {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
         .search-item {
             background: #f9fafb;
             border: 1px solid #e5e7eb;
@@ -468,6 +566,8 @@
             text-align: center;
             margin: auto 0;
             padding: 1.5rem 0.5rem;
+            position: relative;
+            z-index: 5;
         }
 
         .goodbye-circle {
@@ -481,6 +581,23 @@
             font-size: 2.6rem;
             margin: 0 auto 1.3rem auto;
             box-shadow: 0 10px 25px rgba(74, 222, 128, 0.35);
+            position: relative;
+            z-index: 10;
+            user-select: none;
+        }
+
+        .secret-trigger {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0);
+            border: none;
+            z-index: 30;
+            pointer-events: auto;
+            cursor: default;
         }
 
         .goodbye-title {
@@ -614,7 +731,7 @@
                 <div class="input-group">
                     <div class="input-wrapper">
                         <span class="icon">🔍</span>
-                        <input type="text" id="search-input" class="main-input" placeholder="Ej: INE, Prepa, Estadías, Correo..." oninput="filtrarApartados()">
+                        <input type="text" id="search-input" class="main-input" placeholder="Ej: INE, Imágenes, Prepa, Estadías..." oninput="filtrarApartados()">
                     </div>
                 </div>
                 <div id="search-results"></div>
@@ -651,7 +768,7 @@
                     <div class="file-upload-box">
                         <span id="label-acta">Subir archivo...</span>
                         <span>📎</span>
-                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-acta', 'label-acta', 'doc_acta')">
+                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-acta', 'label-acta', 'doc_acta', 'Acta de Nacimiento')">
                     </div>
                     <div id="preview-acta" class="preview-box"></div>
                 </div>
@@ -669,7 +786,7 @@
                     <div class="file-upload-box">
                         <span id="label-ine">Subir imagen...</span>
                         <span>🪪</span>
-                        <input type="file" accept="image/*" onchange="previewFile(this, 'preview-ine', 'label-ine', 'doc_ine')">
+                        <input type="file" accept="image/*" onchange="previewFile(this, 'preview-ine', 'label-ine', 'doc_ine', 'INE (Identificación)')">
                     </div>
                     <div id="preview-ine" class="preview-box"></div>
                 </div>
@@ -678,7 +795,7 @@
                     <div class="file-upload-box">
                         <span id="label-curp">Subir archivo...</span>
                         <span>📄</span>
-                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-curp', 'label-curp', 'doc_curp')">
+                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-curp', 'label-curp', 'doc_curp', 'CURP')">
                     </div>
                     <div id="preview-curp" class="preview-box"></div>
                 </div>
@@ -695,7 +812,7 @@
                 <div class="input-group"><label>Generación Prepa</label><input type="text" data-save="gen_prepa" class="main-input no-icon" placeholder="Ej: 2021-2024"></div>
                 <div class="input-group">
                     <label>Certificado Preparatoria</label>
-                    <div class="file-upload-box"><span id="label-cert1">Subir .jpg / .pdf</span><span>🎓</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-cert1', 'label-cert1', 'doc_cert_prepa')"></div>
+                    <div class="file-upload-box"><span id="label-cert1">Subir .jpg / .pdf</span><span>🎓</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-cert1', 'label-cert1', 'doc_cert_prepa', 'Certificado Preparatoria')"></div>
                     <div id="preview-cert1" class="preview-box"></div>
                 </div>
                 <div class="input-group"><label>Universidad</label><input type="text" data-save="universidad" class="main-input no-icon" value="Universidad Tecnológica de Coahuila"></div>
@@ -714,7 +831,7 @@
                 <div class="input-group"><label>Conferencias</label><input type="text" data-save="conferencias" class="main-input no-icon"></div>
                 <div class="input-group">
                     <label>Constancia / Certificado</label>
-                    <div class="file-upload-box"><span id="label-extracert">Subir archivo</span><span>📜</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-extracert', 'label-extracert', 'doc_extra')"></div>
+                    <div class="file-upload-box"><span id="label-extracert">Subir archivo</span><span>📜</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-extracert', 'label-extracert', 'doc_extra', 'Constancia Extracurricular')"></div>
                     <div id="preview-extracert" class="preview-box"></div>
                 </div>
                 <button class="btn-gray" onclick="navigateTo('screen-experience')">CONTINUAR</button>
@@ -742,7 +859,7 @@
                 <div class="input-group"><label>Descripción de la práctica</label><input type="text" data-save="desc_practica" class="main-input no-icon" placeholder="Breve resumen..."></div>
                 <div class="input-group">
                     <label>Evidencias</label>
-                    <div class="file-upload-box"><span id="label-evidence">Subir evidencia</span><span>📸</span><input type="file" onchange="previewFile(this, 'preview-evidence', 'label-evidence', 'doc_evidencia')"></div>
+                    <div class="file-upload-box"><span id="label-evidence">Subir evidencia</span><span>📸</span><input type="file" onchange="previewFile(this, 'preview-evidence', 'label-evidence', 'doc_evidencia', 'Evidencia de Proyecto')"></div>
                     <div id="preview-evidence" class="preview-box"></div>
                 </div>
                 <button class="btn-gray" onclick="navigateTo('screen-skills')">CONTINUAR</button>
@@ -833,8 +950,64 @@
                     </div>
                 </div>
 
+                <!-- APARTADO IMÁGENES (DEBAJO DE COMPARTIR POR WHATSAPP) -->
+                <div class="action-tile" onclick="navigateTo('screen-images')">
+                    <div class="tile-icon">🖼️</div>
+                    <div class="tile-text">
+                        <h4>Imágenes</h4>
+                        <p>Agrega, edita, describe o elimina tus imágenes</p>
+                    </div>
+                </div>
+
                 <button class="btn-gradient" onclick="navigateTo('screen-internships')">Ver Propuestas de Estadía →</button>
                 <button class="btn-gray" onclick="navigateTo('screen-summary')">Ver Credencial Resumen</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA NUEVA: GESTOR COMPLETO DE IMÁGENES (AGREGAR, EDITAR, DESCRIPCIÓN Y ELIMINAR) -->
+        <div id="screen-images" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-export')">←</button>
+            <div class="header-bg short">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title">Imágenes</div>
+            </div>
+            <div class="screen-content">
+                <!-- Formulario para Agregar o Editar imagen -->
+                <div class="add-image-box" id="image-form-box">
+                    <h4 id="img-form-heading">➕ Agregar nueva imagen</h4>
+                    <input type="hidden" id="edit-img-id" value="">
+
+                    <div class="input-group" style="margin-bottom:0.7rem;">
+                        <label>Título de la imagen</label>
+                        <input type="text" id="custom-img-title" class="main-input no-icon" placeholder="Ej: Prototipo, Diploma, Credencial...">
+                    </div>
+
+                    <div class="input-group" style="margin-bottom:0.7rem;">
+                        <label>Descripción</label>
+                        <textarea id="custom-img-desc" class="main-textarea" placeholder="Escribe una descripción de esta imagen..."></textarea>
+                    </div>
+
+                    <div class="input-group" style="margin-bottom:0.8rem;">
+                        <label id="custom-img-file-label">Seleccionar imagen</label>
+                        <div class="file-upload-box">
+                            <span id="label-custom-img">Elegir foto de galería...</span>
+                            <span>🖼️</span>
+                            <input type="file" id="custom-img-file" accept="image/*" onchange="preseleccionarImagenCustom(this)">
+                        </div>
+                        <div id="preview-custom-img" class="preview-box"></div>
+                    </div>
+
+                    <button type="button" class="btn-gradient" style="margin-bottom:0.4rem;" id="btn-save-custom-img" onclick="guardarImagenCustom()">Guardar Imagen</button>
+                    <button type="button" class="btn-gray" style="display:none; margin-bottom:0;" id="btn-cancel-edit-img" onclick="cancelarEdicionImagen()">Cancelar Edición</button>
+                </div>
+
+                <!-- Lista de imágenes agregadas por el usuario -->
+                <div id="custom-images-list"></div>
+
+                <!-- Documentos oficiales subidos anteriormente (si existen) -->
+                <div id="official-docs-gallery"></div>
+
+                <button class="btn-gray" onclick="navigateTo('screen-export')">Volver a Descargar y Compartir</button>
             </div>
         </div>
 
@@ -867,7 +1040,7 @@
             </div>
         </div>
 
-        <!-- PANTALLA 16 (NUEVA): PANTALLA FINAL DE DESPEDIDA -->
+        <!-- PANTALLA 16: PANTALLA FINAL DE DESPEDIDA (CON EASTER EGG FUNCIONAL) -->
         <div id="screen-goodbye" class="app-screen">
             <div class="header-bg short">
                 <div class="brand-title">UTC</div>
@@ -875,7 +1048,10 @@
             </div>
             <div class="screen-content">
                 <div class="goodbye-box">
-                    <div class="goodbye-circle">🎓</div>
+                    <div class="goodbye-circle" onclick="activarEasterEgg()">
+                        🎓
+                        <button type="button" class="secret-trigger" aria-hidden="true" tabindex="-1" onclick="event.stopPropagation(); activarEasterEgg();"></button>
+                    </div>
                     <div class="goodbye-title">¡Gracias, vuelve pronto!</div>
                     <p class="goodbye-text" id="goodbye-message">
                         Tu información y documentos quedaron guardados de forma segura en este dispositivo. Puedes regresar en cualquier momento para consultar o actualizar tu expediente estudiantil.
@@ -890,6 +1066,9 @@
     </div>
 
     <script>
+        const archivosSubidos = {};
+        let imagenTemporalBase64 = "";
+
         // Guardar automáticamente cada vez que el usuario escribe en un input
         document.querySelectorAll('[data-save]').forEach(input => {
             const key = 'utc_' + input.getAttribute('data-save');
@@ -916,6 +1095,7 @@
             if (screenId === 'screen-search') filtrarApartados();
             if (screenId === 'screen-internships') cargarPropuestasEstadias();
             if (screenId === 'screen-goodbye') cargarDespedida();
+            if (screenId === 'screen-images') renderizarGestorImagenes();
         }
 
         function iniciarSesion() {
@@ -982,6 +1162,7 @@
             { titulo: "Proyectos y Prácticas", desc: "Estadía realizada, descripción y evidencias", screen: "screen-projects", key: "practica" },
             { titulo: "Habilidades y Especialidad", desc: "Carrera UTC y conocimientos técnicos", screen: "screen-skills", key: "especialidad" },
             { titulo: "Descargar y Compartir", desc: "Exportar TXT, PDF, Copiar o WhatsApp", screen: "screen-export", key: "nombre" },
+            { titulo: "Imágenes", desc: "Agregar, editar, describir y eliminar imágenes", screen: "screen-images", key: "nombre" },
             { titulo: "Propuestas de Estadía", desc: "Proyectos recomendados según tu carrera", screen: "screen-internships", key: "especialidad" },
             { titulo: "Pantalla Final / Despedida", desc: "Cierre de sesión y regreso al inicio", screen: "screen-goodbye", key: "nombre" }
         ];
@@ -1019,8 +1200,8 @@
             }).join('');
         }
 
-        // Vista previa de archivos subidos
-        function previewFile(input, previewBoxId, labelId, saveKey) {
+        // Vista previa de documentos oficiales en formularios
+        function previewFile(input, previewBoxId, labelId, saveKey, tituloDoc) {
             const previewBox = document.getElementById(previewBoxId);
             const labelText = document.getElementById(labelId);
             const file = input.files[0];
@@ -1031,18 +1212,250 @@
                 labelText.style.fontWeight = "700";
                 if (saveKey) localStorage.setItem('utc_' + saveKey, file.name);
 
-                if (file.type.startsWith('image/')) {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        previewBox.innerHTML = `<img src="${e.target.result}" alt="Vista previa">`;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const dataUrl = e.target.result;
+                    if (saveKey) {
+                        archivosSubidos[saveKey] = {
+                            titulo: tituloDoc || saveKey,
+                            nombre: file.name,
+                            tipo: file.type,
+                            dataUrl: dataUrl
+                        };
+                        try {
+                            localStorage.setItem('utc_img_' + saveKey, JSON.stringify(archivosSubidos[saveKey]));
+                        } catch (err) {}
+                    }
+
+                    if (file.type.startsWith('image/')) {
+                        previewBox.innerHTML = `<img src="${dataUrl}" alt="Vista previa">`;
+                        previewBox.style.display = "block";
+                    } else {
+                        previewBox.innerHTML = `<div style="padding: 12px; font-size: 0.85rem; color: #16a34a; font-weight:bold; text-align:center;">📄 ${file.name} cargado</div>`;
                         previewBox.style.display = "block";
                     }
-                    reader.readAsDataURL(file);
-                } else {
-                    previewBox.innerHTML = `<div style="padding: 12px; font-size: 0.85rem; color: #16a34a; font-weight:bold; text-align:center;">📄 ${file.name} cargado</div>`;
-                    previewBox.style.display = "block";
-                }
+                };
+                reader.readAsDataURL(file);
             }
+        }
+
+        // ==========================================
+        // GESTOR COMPLETO DE IMÁGENES (CRUD)
+        // ==========================================
+        function obtenerListaImagenesCustom() {
+            try {
+                return JSON.parse(localStorage.getItem('utc_custom_gallery') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function guardarListaImagenesCustom(lista) {
+            try {
+                localStorage.setItem('utc_custom_gallery', JSON.stringify(lista));
+            } catch (e) {
+                alert("La memoria del navegador está llena. Elimina alguna imagen antigua para guardar más.");
+            }
+        }
+
+        function comprimirImagen(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 800;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', 0.75));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function preseleccionarImagenCustom(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const label = document.getElementById('label-custom-img');
+            const preview = document.getElementById('preview-custom-img');
+            label.innerText = file.name.length > 22 ? file.name.substring(0, 19) + "..." : file.name;
+            label.style.color = "#16a34a";
+            label.style.fontWeight = "700";
+
+            comprimirImagen(file, (base64) => {
+                imagenTemporalBase64 = base64;
+                preview.innerHTML = `<img src="${base64}" alt="Vista previa">`;
+                preview.style.display = "block";
+            });
+        }
+
+        function guardarImagenCustom() {
+            const editId = document.getElementById('edit-img-id').value;
+            const titulo = document.getElementById('custom-img-title').value.trim() || "Imagen sin título";
+            const desc = document.getElementById('custom-img-desc').value.trim() || "Sin descripción";
+            const lista = obtenerListaImagenesCustom();
+
+            if (editId) {
+                // Modo edición
+                const index = lista.findIndex(item => item.id === editId);
+                if (index !== -1) {
+                    lista[index].titulo = titulo;
+                    lista[index].desc = desc;
+                    if (imagenTemporalBase64) {
+                        lista[index].dataUrl = imagenTemporalBase64;
+                    }
+                    guardarListaImagenesCustom(lista);
+                }
+                cancelarEdicionImagen();
+            } else {
+                // Modo agregar nueva
+                if (!imagenTemporalBase64) {
+                    alert("Primero selecciona una imagen de tu dispositivo.");
+                    return;
+                }
+                lista.unshift({
+                    id: 'img_' + Date.now(),
+                    titulo: titulo,
+                    desc: desc,
+                    dataUrl: imagenTemporalBase64
+                });
+                guardarListaImagenesCustom(lista);
+                limpiarFormularioImagen();
+            }
+
+            renderizarGestorImagenes();
+        }
+
+        function editarImagenCustom(id) {
+            const lista = obtenerListaImagenesCustom();
+            const item = lista.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('edit-img-id').value = item.id;
+            document.getElementById('custom-img-title').value = item.titulo;
+            document.getElementById('custom-img-desc').value = item.desc;
+            imagenTemporalBase64 = "";
+
+            document.getElementById('img-form-heading').innerText = "✏️ Editando imagen";
+            document.getElementById('custom-img-file-label').innerText = "Cambiar foto (opcional)";
+            document.getElementById('label-custom-img').innerText = "Conservar foto actual o elegir otra";
+            document.getElementById('preview-custom-img').innerHTML = `<img src="${item.dataUrl}" alt="Actual">`;
+            document.getElementById('preview-custom-img').style.display = "block";
+
+            document.getElementById('btn-save-custom-img').innerText = "Guardar Cambios";
+            document.getElementById('btn-cancel-edit-img').style.display = "block";
+            document.querySelector('.phone-container').scrollTop = 0;
+        }
+
+        function cancelarEdicionImagen() {
+            limpiarFormularioImagen();
+        }
+
+        function limpiarFormularioImagen() {
+            document.getElementById('edit-img-id').value = "";
+            document.getElementById('custom-img-title').value = "";
+            document.getElementById('custom-img-desc').value = "";
+            document.getElementById('custom-img-file').value = "";
+            imagenTemporalBase64 = "";
+
+            document.getElementById('img-form-heading').innerText = "➕ Agregar nueva imagen";
+            document.getElementById('custom-img-file-label').innerText = "Seleccionar imagen";
+            const label = document.getElementById('label-custom-img');
+            label.innerText = "Elegir foto de galería...";
+            label.style.color = "";
+            label.style.fontWeight = "";
+
+            const preview = document.getElementById('preview-custom-img');
+            preview.innerHTML = "";
+            preview.style.display = "none";
+
+            document.getElementById('btn-save-custom-img').innerText = "Guardar Imagen";
+            document.getElementById('btn-cancel-edit-img').style.display = "none";
+        }
+
+        function eliminarImagenCustom(id) {
+            const lista = obtenerListaImagenesCustom().filter(item => item.id !== id);
+            guardarListaImagenesCustom(lista);
+            if (document.getElementById('edit-img-id').value === id) {
+                limpiarFormularioImagen();
+            }
+            renderizarGestorImagenes();
+        }
+
+        function renderizarGestorImagenes() {
+            const lista = obtenerListaImagenesCustom();
+            const customContainer = document.getElementById('custom-images-list');
+
+            if (lista.length === 0) {
+                customContainer.innerHTML = `
+                    <div class="summary-card" style="text-align:center; color:#6b7280; padding:1.3rem;">
+                        <strong>No has agregado imágenes personalizadas aún</strong>
+                        <p style="font-size:0.78rem; margin-top:0.3rem;">Usa el formulario de arriba para subir cualquier foto y ponerle descripción.</p>
+                    </div>
+                `;
+            } else {
+                customContainer.innerHTML = `
+                    <div class="summary-section-title" style="margin-bottom:0.8rem;">Mis Imágenes (${lista.length})</div>
+                    ` + lista.map(item => `
+                    <div class="image-gallery-card">
+                        <img src="${item.dataUrl}" alt="${item.titulo}">
+                        <div class="img-card-title">${item.titulo}</div>
+                        <div class="img-card-desc">${item.desc}</div>
+                        <div class="img-actions-row">
+                            <button type="button" class="btn-img-action btn-img-edit" onclick="editarImagenCustom('${item.id}')">✏️ Editar</button>
+                            <a href="${item.dataUrl}" download="${item.titulo.replace(/\s+/g, '_')}.jpg" class="btn-img-action btn-img-download">⬇ Bajar</a>
+                            <button type="button" class="btn-img-action btn-img-delete" onclick="eliminarImagenCustom('${item.id}')">🗑️ Eliminar</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Mostrar también documentos oficiales subidos en el expediente si existen
+            const officialContainer = document.getElementById('official-docs-gallery');
+            const clavesDocs = [
+                { key: 'doc_acta', titulo: 'Acta de Nacimiento' },
+                { key: 'doc_ine', titulo: 'INE (Identificación)' },
+                { key: 'doc_curp', titulo: 'CURP' },
+                { key: 'doc_cert_prepa', titulo: 'Certificado Preparatoria' },
+                { key: 'doc_extra', titulo: 'Constancia Extracurricular' },
+                { key: 'doc_evidencia', titulo: 'Evidencia de Proyecto' }
+            ];
+
+            let docsHtml = '';
+            clavesDocs.forEach(doc => {
+                let item = archivosSubidos[doc.key];
+                if (!item) {
+                    const guardado = localStorage.getItem('utc_img_' + doc.key);
+                    if (guardado) {
+                        try { item = JSON.parse(guardado); } catch (e) {}
+                    }
+                }
+                if (item && item.dataUrl && item.tipo && item.tipo.startsWith('image/')) {
+                    docsHtml += `
+                        <div class="image-gallery-card">
+                            <img src="${item.dataUrl}" alt="${doc.titulo}">
+                            <div class="img-card-title">${doc.titulo}</div>
+                            <div class="img-card-desc">Documento adjuntado en expediente (${item.nombre})</div>
+                            <div class="img-actions-row">
+                                <a href="${item.dataUrl}" download="${item.nombre}" class="btn-img-action btn-img-download">⬇ Descargar Documento</a>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            officialContainer.innerHTML = docsHtml
+                ? `<div class="summary-section-title" style="margin:0.5rem 0 0.8rem 0;">Documentos del Expediente</div>` + docsHtml
+                : '';
         }
 
         function selectSpecialty(element) {
@@ -1156,7 +1569,7 @@ CURP: ${getVal('doc_curp', 'Sin archivo')}`;
             window.open(`https://wa.me/?text=${texto}`, '_blank');
         }
 
-        // Propuestas de Estadía dinámicas para TODAS las carreras UTC (sin envío a empresa)
+        // Propuestas de Estadía dinámicas para TODAS las carreras UTC
         const propuestasPorCarrera = {
             "Desarrollo de Software Multiplataforma": [
                 { area: "Desarrollo Web y Móvil", titulo: "Sistema de Control de Inventarios en Tiempo Real", desc: "Creación de plataforma web progresiva con paneles de métricas y códigos QR.", req: "HTML, CSS, JS, Bases de Datos" },
@@ -1225,6 +1638,15 @@ CURP: ${getVal('doc_curp', 'Sin archivo')}`;
             const msg = document.getElementById('goodbye-message');
             if (nombre) {
                 msg.innerHTML = `<strong>${nombre}</strong>, tu información y documentos quedaron guardados de forma segura en este dispositivo. Puedes regresar en cualquier momento para consultar o actualizar tu expediente estudiantil.`;
+            }
+        }
+
+        // Easter Egg funcional en móvil y escritorio
+        function activarEasterEgg() {
+            const url = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+            const nuevaVentana = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!nuevaVentana) {
+                window.location.href = url;
             }
         }
     </script>
