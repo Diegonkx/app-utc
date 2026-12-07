@@ -45,7 +45,6 @@
             flex-direction: column;
         }
 
-        /* En celular real ocupa el 100% sin bordes redondeados externos */
         @media (max-width: 480px) {
             body {
                 background: var(--white);
@@ -94,7 +93,7 @@
         }
 
         .screen-title {
-            font-size: 1.6rem;
+            font-size: 1.55rem;
             font-weight: 700;
             color: var(--text-dark);
             margin-top: 0.8rem;
@@ -132,10 +131,10 @@
         }
 
         .icon-btn {
-            font-size: 1.4rem;
+            font-size: 1.25rem;
             color: #16a34a;
             cursor: pointer;
-            background: rgba(255,255,255,0.85);
+            background: rgba(255,255,255,0.9);
             width: 38px;
             height: 38px;
             border-radius: 50%;
@@ -174,7 +173,6 @@
             margin-bottom: 0.35rem;
             margin-left: 0.6rem;
             color: var(--text-dark);
-            text-transform: capitalize;
         }
 
         .input-wrapper {
@@ -222,13 +220,18 @@
             cursor: pointer;
         }
 
+        .forgot-password:hover, .change-view-link:hover {
+            color: #16a34a;
+            text-decoration: underline;
+        }
+
         .btn-gradient {
             background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
             border: none;
             padding: 0.95rem;
             border-radius: 50px;
             color: #1f2937;
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
@@ -240,7 +243,7 @@
             transition: transform 0.1s;
         }
 
-        .btn-gradient:active, .btn-gray:active {
+        .btn-gradient:active, .btn-gray:active, .action-tile:active {
             transform: scale(0.98);
         }
 
@@ -255,7 +258,7 @@
             cursor: pointer;
             width: 100%;
             text-align: center;
-            margin-top: auto;
+            margin-top: 0.4rem;
             margin-bottom: 0.8rem;
             text-transform: uppercase;
         }
@@ -314,7 +317,7 @@
         .specialty-title { font-weight: 700; margin-bottom: 0.4rem; }
         .specialty-list { list-style: none; }
         .specialty-item { 
-            padding: 0.4rem 0.6rem; 
+            padding: 0.45rem 0.7rem; 
             cursor: pointer; 
             font-weight: 600; 
             border-radius: 10px;
@@ -330,20 +333,178 @@
             background: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 20px;
-            padding: 1.2rem;
+            padding: 1.1rem;
             margin-bottom: 1rem;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+        }
+        .summary-section-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #15803d;
+            background: #dcfce7;
+            padding: 0.35rem 0.8rem;
+            border-radius: 12px;
+            margin-bottom: 0.7rem;
+            display: inline-block;
         }
         .summary-row {
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.55rem;
             border-bottom: 1px dashed #e5e7eb;
-            padding-bottom: 0.4rem;
+            padding-bottom: 0.35rem;
+        }
+        .summary-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
         }
         .summary-row strong {
             color: #16a34a;
             display: block;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             text-transform: uppercase;
+        }
+
+        .info-banner {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 0.85rem 1rem;
+            border-radius: 16px;
+            font-size: 0.84rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .action-tile {
+            background: #f9fafb;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 1rem 1.1rem;
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-tile:hover {
+            border-color: #4ade80;
+            background: #f0fdf4;
+        }
+
+        .tile-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .tile-text h4 {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 0.15rem;
+        }
+
+        .tile-text p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .search-item {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.65rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .search-item:hover {
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .internship-card {
+            background: #ffffff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .match-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 50px;
+            margin-bottom: 0.45rem;
+        }
+
+        .req-tag {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #4b5563;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.2rem 0.55rem;
+            border-radius: 8px;
+            margin-top: 0.45rem;
+        }
+
+        /* Estilos pantalla despedida */
+        .goodbye-box {
+            text-align: center;
+            margin: auto 0;
+            padding: 1.5rem 0.5rem;
+        }
+
+        .goodbye-circle {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            margin: 0 auto 1.3rem auto;
+            box-shadow: 0 10px 25px rgba(74, 222, 128, 0.35);
+        }
+
+        .goodbye-title {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #15803d;
+            margin-bottom: 0.6rem;
+        }
+
+        .goodbye-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 1.5rem;
+        }
+
+        .goodbye-status {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 18px;
+            padding: 1rem;
+            font-size: 0.85rem;
+            color: #166534;
+            font-weight: 600;
         }
 
         .decor-circle {
@@ -358,7 +519,7 @@
         .circle-3 { width: 30px; height: 30px; bottom: 8%; left: 8%; }
         .circle-4 { width: 90px; height: 90px; bottom: -20px; right: -20px; background: rgba(74, 222, 128, 0.5); }
 
-        .app-screen { display: none; flex-direction: column; height: 100%; }
+        .app-screen { display: none; flex-direction: column; min-height: 100%; }
         .app-screen.active { display: flex; }
     </style>
 </head>
@@ -376,8 +537,8 @@
                 <div class="screen-title">Inicio de Sesión</div>
             </div>
             <div class="top-icons">
-                <span class="icon-btn" onclick="alert('App Móvil UTC v1.0 - Proyecto Escolar')">⚙️</span>
-                <span class="icon-btn" onclick="navigateTo('screen-summary')">☰</span>
+                <span class="icon-btn" title="Buscar apartado" onclick="navigateTo('screen-search')">🔍</span>
+                <span class="icon-btn" title="Ir a Revisión" onclick="navigateTo('screen-review')">☰</span>
             </div>
             <div class="screen-content">
                 <div class="welcome-text">¡Bienvenido!</div>
@@ -393,13 +554,75 @@
                         <input type="password" id="login-pass" class="main-input" placeholder="Contraseña" value="123456">
                     </div>
                 </div>
-                <div class="forgot-password" onclick="alert('Se ha enviado un enlace de recuperación a tu correo institucional.')">¿Olvidaste tu contraseña?</div>
+                <div class="forgot-password" onclick="navigateTo('screen-forgot-password')">¿Olvidaste tu contraseña?</div>
                 <button class="btn-gradient" onclick="iniciarSesion()">Iniciar sesión</button>
                 <div class="change-view-link" onclick="navigateTo('screen-register')">¿Aún no tienes una cuenta? Únete aquí</div>
             </div>
         </div>
 
-        <!-- PANTALLA 2: REGISTRO -->
+        <!-- PANTALLA 2: RESTABLECER CONTRASEÑA -->
+        <div id="screen-forgot-password" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-login')">←</button>
+            <div class="header-bg short">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title">Recuperar Acceso</div>
+            </div>
+            <div class="screen-content">
+                <div class="info-banner">
+                    Ingresa tu correo institucional registrado para validar tu identidad y asignar una nueva contraseña.
+                </div>
+                <div class="input-group">
+                    <label>Correo institucional</label>
+                    <div class="input-wrapper">
+                        <span class="icon">✉</span>
+                        <input type="email" id="reset-email" class="main-input" placeholder="matricula@utc.edu.mx">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Código de verificación (4 dígitos)</label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="reset-code" class="main-input no-icon" placeholder="Ej: 4829" maxlength="4">
+                        <button type="button" onclick="enviarCodigoReset()" style="border:none; background:#16a34a; color:white; border-radius:50px; padding:0 1rem; font-weight:700; font-size:0.8rem; cursor:pointer;">Enviar</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Nueva contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="icon">🔒</span>
+                        <input type="password" id="reset-new-pass" class="main-input" placeholder="Escribe tu nueva contraseña">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Confirmar nueva contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="icon">✓</span>
+                        <input type="password" id="reset-confirm-pass" class="main-input" placeholder="Repite la contraseña">
+                    </div>
+                </div>
+                <button class="btn-gradient" onclick="guardarNuevaPassword()">Actualizar Contraseña</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: BUSCADOR DE APARTADOS -->
+        <div id="screen-search" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-review')">←</button>
+            <div class="header-bg short">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title">Buscar Apartado</div>
+            </div>
+            <div class="screen-content">
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <span class="icon">🔍</span>
+                        <input type="text" id="search-input" class="main-input" placeholder="Ej: INE, Prepa, Estadías, Correo..." oninput="filtrarApartados()">
+                    </div>
+                </div>
+                <div id="search-results"></div>
+                <button class="btn-gray" onclick="navigateTo('screen-login')">Volver al Inicio</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 4: REGISTRO -->
         <div id="screen-register" class="app-screen">
             <button class="back-btn" onclick="navigateTo('screen-login')">←</button>
             <div class="header-bg short">
@@ -416,7 +639,7 @@
             </div>
         </div>
 
-        <!-- PANTALLA 3: PERFIL 1 (ACTA) -->
+        <!-- PANTALLA 5: PERFIL 1 (ACTA) -->
         <div id="screen-profile-1" class="app-screen">
             <button class="back-btn" onclick="navigateTo('screen-register')">←</button>
             <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Perfil (1/2)</div></div>
@@ -428,7 +651,7 @@
                     <div class="file-upload-box">
                         <span id="label-acta">Subir archivo...</span>
                         <span>📎</span>
-                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-acta', 'label-acta')">
+                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-acta', 'label-acta', 'doc_acta')">
                     </div>
                     <div id="preview-acta" class="preview-box"></div>
                 </div>
@@ -436,7 +659,7 @@
             </div>
         </div>
 
-        <!-- PANTALLA 4: PERFIL 2 (INE / CURP) -->
+        <!-- PANTALLA 6: PERFIL 2 (INE / CURP) -->
         <div id="screen-profile-2" class="app-screen">
             <button class="back-btn" onclick="navigateTo('screen-profile-1')">←</button>
             <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Perfil (2/2)</div></div>
@@ -446,7 +669,7 @@
                     <div class="file-upload-box">
                         <span id="label-ine">Subir imagen...</span>
                         <span>🪪</span>
-                        <input type="file" accept="image/*" onchange="previewFile(this, 'preview-ine', 'label-ine')">
+                        <input type="file" accept="image/*" onchange="previewFile(this, 'preview-ine', 'label-ine', 'doc_ine')">
                     </div>
                     <div id="preview-ine" class="preview-box"></div>
                 </div>
@@ -455,7 +678,7 @@
                     <div class="file-upload-box">
                         <span id="label-curp">Subir archivo...</span>
                         <span>📄</span>
-                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-curp', 'label-curp')">
+                        <input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-curp', 'label-curp', 'doc_curp')">
                     </div>
                     <div id="preview-curp" class="preview-box"></div>
                 </div>
@@ -463,7 +686,7 @@
             </div>
         </div>
 
-        <!-- PANTALLA 5: FORMACIÓN ACADÉMICA -->
+        <!-- PANTALLA 7: FORMACIÓN ACADÉMICA -->
         <div id="screen-academic" class="app-screen">
             <button class="back-btn" onclick="navigateTo('screen-profile-2')">←</button>
             <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Formación Académica</div></div>
@@ -472,7 +695,7 @@
                 <div class="input-group"><label>Generación Prepa</label><input type="text" data-save="gen_prepa" class="main-input no-icon" placeholder="Ej: 2021-2024"></div>
                 <div class="input-group">
                     <label>Certificado Preparatoria</label>
-                    <div class="file-upload-box"><span id="label-cert1">Subir .jpg / .pdf</span><span>🎓</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-cert1', 'label-cert1')"></div>
+                    <div class="file-upload-box"><span id="label-cert1">Subir .jpg / .pdf</span><span>🎓</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-cert1', 'label-cert1', 'doc_cert_prepa')"></div>
                     <div id="preview-cert1" class="preview-box"></div>
                 </div>
                 <div class="input-group"><label>Universidad</label><input type="text" data-save="universidad" class="main-input no-icon" value="Universidad Tecnológica de Coahuila"></div>
@@ -481,7 +704,7 @@
             </div>
         </div>
 
-        <!-- PANTALLA 6: EXTRACURRICULAR -->
+        <!-- PANTALLA 8: EXTRACURRICULAR -->
         <div id="screen-extracurricular" class="app-screen">
             <button class="back-btn" onclick="navigateTo('screen-academic')">←</button>
             <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title" style="font-size: 1.4rem;">Formación Extracurricular</div></div>
@@ -491,14 +714,14 @@
                 <div class="input-group"><label>Conferencias</label><input type="text" data-save="conferencias" class="main-input no-icon"></div>
                 <div class="input-group">
                     <label>Constancia / Certificado</label>
-                    <div class="file-upload-box"><span id="label-extracert">Subir archivo</span><span>📜</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-extracert', 'label-extracert')"></div>
+                    <div class="file-upload-box"><span id="label-extracert">Subir archivo</span><span>📜</span><input type="file" accept="image/*,application/pdf" onchange="previewFile(this, 'preview-extracert', 'label-extracert', 'doc_extra')"></div>
                     <div id="preview-extracert" class="preview-box"></div>
                 </div>
                 <button class="btn-gray" onclick="navigateTo('screen-experience')">CONTINUAR</button>
             </div>
         </div>
 
-        <!-- PANTALLA 7: EXPERIENCIA LABORAL -->
+        <!-- PANTALLA 9: EXPERIENCIA LABORAL -->
         <div id="screen-experience" class="app-screen">
             <button class="back-btn" onclick="navigateTo('screen-extracurricular')">←</button>
             <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Experiencia Laboral</div></div>
@@ -510,7 +733,7 @@
             </div>
         </div>
 
-        <!-- PANTALLA 8: PROYECTOS Y PRÁCTICAS -->
+        <!-- PANTALLA 10: PROYECTOS Y PRÁCTICAS -->
         <div id="screen-projects" class="app-screen">
             <button class="back-btn" onclick="navigateTo('screen-experience')">←</button>
             <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Proyectos y Prácticas</div></div>
@@ -519,14 +742,14 @@
                 <div class="input-group"><label>Descripción de la práctica</label><input type="text" data-save="desc_practica" class="main-input no-icon" placeholder="Breve resumen..."></div>
                 <div class="input-group">
                     <label>Evidencias</label>
-                    <div class="file-upload-box"><span id="label-evidence">Subir evidencia</span><span>📸</span><input type="file" onchange="previewFile(this, 'preview-evidence', 'label-evidence')"></div>
+                    <div class="file-upload-box"><span id="label-evidence">Subir evidencia</span><span>📸</span><input type="file" onchange="previewFile(this, 'preview-evidence', 'label-evidence', 'doc_evidencia')"></div>
                     <div id="preview-evidence" class="preview-box"></div>
                 </div>
                 <button class="btn-gray" onclick="navigateTo('screen-skills')">CONTINUAR</button>
             </div>
         </div>
 
-        <!-- PANTALLA 9: HABILIDADES Y ESPECIALIDAD -->
+        <!-- PANTALLA 11: HABILIDADES Y ESPECIALIDAD -->
         <div id="screen-skills" class="app-screen">
             <button class="back-btn" onclick="navigateTo('screen-projects')">←</button>
             <div class="header-bg short"><div class="brand-title">UTC</div><div class="screen-title">Especialidad</div></div>
@@ -545,22 +768,123 @@
                         </ul>
                     </div>
                 </div>
-                <button class="btn-gradient" onclick="finalizarRegistro()">Finalizar y Ver Perfil</button>
+                <button class="btn-gradient" onclick="finalizarRegistro()">Finalizar y Revisar Todo</button>
             </div>
         </div>
 
-        <!-- PANTALLA 10: RESUMEN / CREDENCIAL DIGITAL -->
+        <!-- PANTALLA 12: REVISIÓN COMPLETA DE TODA LA INFORMACIÓN -->
+        <div id="screen-review" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-skills')">←</button>
+            <div class="header-bg short">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title" style="font-size: 1.35rem;">Revisión de Expediente</div>
+            </div>
+            <div class="screen-content">
+                <div class="info-banner">
+                    Verifica que toda tu información registrada esté correcta antes de continuar.
+                </div>
+                <div id="full-review-container"></div>
+                <button class="btn-gray" onclick="navigateTo('screen-search')">🔍 Buscar / Editar Apartado</button>
+                <button class="btn-gradient" onclick="navigateTo('screen-export')">Continuar</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 13: DESCARGAR Y COMPARTIR EXPEDIENTE -->
+        <div id="screen-export" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-review')">←</button>
+            <div class="header-bg short">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title" style="font-size: 1.35rem;">Descargar y Compartir</div>
+            </div>
+            <div class="screen-content">
+                <div class="info-banner">
+                    Tu expediente está listo. Elige cómo deseas guardar o enviar tu información registrada:
+                </div>
+
+                <div class="action-tile" onclick="descargarExpedienteTXT()">
+                    <div class="tile-icon">📥</div>
+                    <div class="tile-text">
+                        <h4>Descargar Expediente (.TXT)</h4>
+                        <p>Guarda un archivo con todos tus datos en tu dispositivo</p>
+                    </div>
+                </div>
+
+                <div class="action-tile" onclick="window.print()">
+                    <div class="tile-icon">📄</div>
+                    <div class="tile-text">
+                        <h4>Guardar como PDF / Imprimir</h4>
+                        <p>Genera un documento listo para entregar en Control Escolar</p>
+                    </div>
+                </div>
+
+                <div class="action-tile" onclick="copiarExpediente()">
+                    <div class="tile-icon">📋</div>
+                    <div class="tile-text">
+                        <h4 id="copy-title">Copiar Información Completa</h4>
+                        <p>Copia tus datos al portapapeles para pegarlos donde quieras</p>
+                    </div>
+                </div>
+
+                <div class="action-tile" onclick="compartirWhatsApp()">
+                    <div class="tile-icon">📲</div>
+                    <div class="tile-text">
+                        <h4>Compartir por WhatsApp</h4>
+                        <p>Envía tu ficha estudiantil a tu tutor o correo personal</p>
+                    </div>
+                </div>
+
+                <button class="btn-gradient" onclick="navigateTo('screen-internships')">Ver Propuestas de Estadía →</button>
+                <button class="btn-gray" onclick="navigateTo('screen-summary')">Ver Credencial Resumen</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 14: PROPUESTAS DE ESTADÍAS SEGÚN CARRERA -->
+        <div id="screen-internships" class="app-screen">
+            <button class="back-btn" onclick="navigateTo('screen-export')">←</button>
+            <div class="header-bg short">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title" style="font-size: 1.35rem;">Propuestas de Estadía</div>
+            </div>
+            <div class="screen-content">
+                <div class="info-banner" id="internship-banner">
+                    Propuestas de proyecto sugeridas para tu carrera:
+                </div>
+                <div id="internships-list"></div>
+                <button class="btn-gradient" onclick="navigateTo('screen-summary')">Continuar a Credencial</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 15: RESUMEN / CREDENCIAL DIGITAL -->
         <div id="screen-summary" class="app-screen">
             <div class="header-bg" style="padding: 2rem 1.5rem;">
                 <div class="brand-title">UTC</div>
-                <div class="screen-title" style="font-size: 1.3rem;">Perfil del Estudiante</div>
+                <div class="screen-title" style="font-size: 1.3rem;">Credencial Estudiantil</div>
             </div>
             <div class="screen-content">
-                <div class="summary-card" id="summary-container">
-                    <!-- Se llena automáticamente con los datos guardados -->
+                <div class="summary-card" id="summary-container"></div>
+                <button class="btn-gradient" onclick="navigateTo('screen-goodbye')">Finalizar Sesión</button>
+                <button class="btn-gray" onclick="navigateTo('screen-review')">Editar o Revisar Datos</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 16 (NUEVA): PANTALLA FINAL DE DESPEDIDA -->
+        <div id="screen-goodbye" class="app-screen">
+            <div class="header-bg short">
+                <div class="brand-title">UTC</div>
+                <div class="screen-title">Sesión Finalizada</div>
+            </div>
+            <div class="screen-content">
+                <div class="goodbye-box">
+                    <div class="goodbye-circle">🎓</div>
+                    <div class="goodbye-title">¡Gracias, vuelve pronto!</div>
+                    <p class="goodbye-text" id="goodbye-message">
+                        Tu información y documentos quedaron guardados de forma segura en este dispositivo. Puedes regresar en cualquier momento para consultar o actualizar tu expediente estudiantil.
+                    </p>
+                    <div class="goodbye-status">
+                        ✓ Expediente Estudiantil UTC Sincronizado
+                    </div>
                 </div>
-                <button class="btn-gradient" onclick="navigateTo('screen-register')">Editar Datos</button>
-                <button class="btn-gray" onclick="cerrarSesion()">Cerrar Sesión</button>
+                <button class="btn-gradient" onclick="navigateTo('screen-login')">Volver al Inicio</button>
             </div>
         </div>
     </div>
@@ -569,11 +893,9 @@
         // Guardar automáticamente cada vez que el usuario escribe en un input
         document.querySelectorAll('[data-save]').forEach(input => {
             const key = 'utc_' + input.getAttribute('data-save');
-            // Cargar valor previo si existe
             if (localStorage.getItem(key)) {
                 input.value = localStorage.getItem(key);
             }
-            // Guardar al escribir
             input.addEventListener('input', () => {
                 localStorage.setItem(key, input.value);
             });
@@ -589,27 +911,116 @@
                 targetScreen.classList.add('active');
                 document.querySelector('.phone-container').scrollTop = 0;
             }
-            if (screenId === 'screen-summary') {
-                cargarResumen();
-            }
+            if (screenId === 'screen-review') cargarRevisionCompleta();
+            if (screenId === 'screen-summary') cargarResumen();
+            if (screenId === 'screen-search') filtrarApartados();
+            if (screenId === 'screen-internships') cargarPropuestasEstadias();
+            if (screenId === 'screen-goodbye') cargarDespedida();
         }
 
         function iniciarSesion() {
             const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+            const savedPass = localStorage.getItem('utc_password');
+
             if (!email) {
                 alert("Por favor ingresa tu correo.");
                 return;
             }
-            // Si ya tiene datos guardados, va directo al perfil; si no, al registro
+            if (savedPass && pass !== savedPass && pass !== '123456') {
+                alert("Contraseña incorrecta. Si la cambiaste, usa tu nueva contraseña.");
+                return;
+            }
             if (localStorage.getItem('utc_nombre')) {
-                navigateTo('screen-summary');
+                navigateTo('screen-review');
             } else {
                 navigateTo('screen-register');
             }
         }
 
-        // Vista previa de archivos subidos desde celular o PC
-        function previewFile(input, previewBoxId, labelId) {
+        // Funciones de Restablecer Contraseña
+        function enviarCodigoReset() {
+            const email = document.getElementById('reset-email').value;
+            if (!email) {
+                alert("Escribe tu correo institucional primero.");
+                return;
+            }
+            alert("Código de verificación enviado a " + email + " (Usa: 4829)");
+            document.getElementById('reset-code').value = "4829";
+        }
+
+        function guardarNuevaPassword() {
+            const email = document.getElementById('reset-email').value;
+            const code = document.getElementById('reset-code').value;
+            const newPass = document.getElementById('reset-new-pass').value;
+            const confirmPass = document.getElementById('reset-confirm-pass').value;
+
+            if (!email || !code || !newPass) {
+                alert("Completa todos los campos para restablecer.");
+                return;
+            }
+            if (newPass !== confirmPass) {
+                alert("Las contraseñas no coinciden.");
+                return;
+            }
+            localStorage.setItem('utc_correo', email);
+            localStorage.setItem('utc_password', newPass);
+            document.getElementById('login-email').value = email;
+            document.getElementById('login-pass').value = newPass;
+            alert("¡Contraseña actualizada correctamente! Ahora puedes iniciar sesión.");
+            navigateTo('screen-login');
+        }
+
+        // Buscador de apartados
+        const seccionesApp = [
+            { titulo: "Registro y Datos de Cuenta", desc: "Nombre, nacimiento, matrícula, correo", screen: "screen-register", key: "nombre" },
+            { titulo: "Perfil (1/2) - Teléfono y Acta", desc: "Teléfono de contacto y acta de nacimiento", screen: "screen-profile-1", key: "telefono" },
+            { titulo: "Perfil (2/2) - INE y CURP", desc: "Identificación oficial y documento CURP", screen: "screen-profile-2", key: "doc_ine" },
+            { titulo: "Formación Académica", desc: "Preparatoria, generación, certificado y nivel UTC", screen: "screen-academic", key: "prepa" },
+            { titulo: "Formación Extracurricular", desc: "Cursos, congresos, conferencias y constancias", screen: "screen-extracurricular", key: "cursos" },
+            { titulo: "Experiencia Laboral", desc: "Empresa, período trabajado y puesto", screen: "screen-experience", key: "empresa" },
+            { titulo: "Proyectos y Prácticas", desc: "Estadía realizada, descripción y evidencias", screen: "screen-projects", key: "practica" },
+            { titulo: "Habilidades y Especialidad", desc: "Carrera UTC y conocimientos técnicos", screen: "screen-skills", key: "especialidad" },
+            { titulo: "Descargar y Compartir", desc: "Exportar TXT, PDF, Copiar o WhatsApp", screen: "screen-export", key: "nombre" },
+            { titulo: "Propuestas de Estadía", desc: "Proyectos recomendados según tu carrera", screen: "screen-internships", key: "especialidad" },
+            { titulo: "Pantalla Final / Despedida", desc: "Cierre de sesión y regreso al inicio", screen: "screen-goodbye", key: "nombre" }
+        ];
+
+        function filtrarApartados() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+            const container = document.getElementById('search-results');
+            if (!container) return;
+
+            const filtrados = seccionesApp.filter(sec => {
+                const savedVal = (localStorage.getItem('utc_' + sec.key) || '').toLowerCase();
+                return sec.titulo.toLowerCase().includes(query) ||
+                       sec.desc.toLowerCase().includes(query) ||
+                       savedVal.includes(query);
+            });
+
+            if (filtrados.length === 0) {
+                container.innerHTML = `<div style="text-align:center; color:#6b7280; padding:1rem;">No se encontraron apartados con "${query}".</div>`;
+                return;
+            }
+
+            container.innerHTML = filtrados.map(sec => {
+                const valor = localStorage.getItem('utc_' + sec.key);
+                const badge = valor ? `<span style="color:#16a34a; font-size:0.75rem; font-weight:700;">Guardado: ${valor}</span>` : `<span style="color:#9ca3af; font-size:0.75rem;">Sin datos aún</span>`;
+                return `
+                    <div class="search-item" onclick="navigateTo('${sec.screen}')">
+                        <div>
+                            <div style="font-weight:700; font-size:0.9rem;">${sec.titulo}</div>
+                            <div style="font-size:0.78rem; color:#6b7280;">${sec.desc}</div>
+                            ${badge}
+                        </div>
+                        <span style="font-weight:bold; color:#16a34a;">→</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Vista previa de archivos subidos
+        function previewFile(input, previewBoxId, labelId, saveKey) {
             const previewBox = document.getElementById(previewBoxId);
             const labelText = document.getElementById(labelId);
             const file = input.files[0];
@@ -618,6 +1029,7 @@
                 labelText.innerText = file.name.length > 22 ? file.name.substring(0, 19) + "..." : file.name;
                 labelText.style.color = "#16a34a";
                 labelText.style.fontWeight = "700";
+                if (saveKey) localStorage.setItem('utc_' + saveKey, file.name);
 
                 if (file.type.startsWith('image/')) {
                     const reader = new FileReader();
@@ -633,7 +1045,6 @@
             }
         }
 
-        // Seleccionar especialidad
         function selectSpecialty(element) {
             element.parentElement.querySelectorAll('.specialty-item').forEach(item => {
                 item.classList.remove('selected');
@@ -643,8 +1054,154 @@
         }
 
         function finalizarRegistro() {
-            alert("¡Registro completado y guardado en el dispositivo!");
-            navigateTo('screen-summary');
+            navigateTo('screen-review');
+        }
+
+        // Cargar TODA la información registrada en la pantalla de Revisión
+        function cargarRevisionCompleta() {
+            const container = document.getElementById('full-review-container');
+            const getVal = (k, def = 'No registrado') => localStorage.getItem('utc_' + k) || def;
+
+            container.innerHTML = `
+                <div class="summary-card">
+                    <div class="summary-section-title">1. Datos Personales</div>
+                    <div class="summary-row"><strong>Nombre Completo</strong>${getVal('nombre')}</div>
+                    <div class="summary-row"><strong>Matrícula / Usuario</strong>${getVal('usuario')}</div>
+                    <div class="summary-row"><strong>Fecha de Nacimiento</strong>${getVal('nacimiento')}</div>
+                    <div class="summary-row"><strong>Correo Institucional</strong>${getVal('correo')}</div>
+                    <div class="summary-row"><strong>Teléfono</strong>${getVal('telefono')}</div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-section-title">2. Documentación Oficial</div>
+                    <div class="summary-row"><strong>Acta de Nacimiento</strong>${getVal('doc_acta', 'Pendiente de subir')}</div>
+                    <div class="summary-row"><strong>INE (Identificación)</strong>${getVal('doc_ine', 'Pendiente de subir')}</div>
+                    <div class="summary-row"><strong>CURP</strong>${getVal('doc_curp', 'Pendiente de subir')}</div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-section-title">3. Formación Académica y Extra</div>
+                    <div class="summary-row"><strong>Preparatoria y Generación</strong>${getVal('prepa')} (${getVal('gen_prepa')})</div>
+                    <div class="summary-row"><strong>Certificado Prepa</strong>${getVal('doc_cert_prepa', 'Pendiente de subir')}</div>
+                    <div class="summary-row"><strong>Universidad y Nivel</strong>${getVal('universidad', 'UTC')} - ${getVal('nivel')}</div>
+                    <div class="summary-row"><strong>Cursos y Congresos</strong>${getVal('cursos')} / ${getVal('congresos')}</div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-section-title">4. Experiencia, Proyectos y Carrera</div>
+                    <div class="summary-row"><strong>Experiencia Laboral</strong>${getVal('empresa')} - ${getVal('puesto')} (${getVal('periodo')})</div>
+                    <div class="summary-row"><strong>Proyecto / Estadía</strong>${getVal('practica')}: ${getVal('desc_practica')}</div>
+                    <div class="summary-row"><strong>Habilidades Técnicas</strong>${getVal('habilidades')}</div>
+                    <div class="summary-row"><strong>Especialidad UTC</strong>${getVal('especialidad')}</div>
+                </div>
+            `;
+        }
+
+        function obtenerTextoExpediente() {
+            const getVal = (k, def = 'No registrado') => localStorage.getItem('utc_' + k) || def;
+            return `EXPEDIENTE ESTUDIANTIL - UTC
+====================================
+Nombre: ${getVal('nombre')}
+Matrícula: ${getVal('usuario')}
+Correo: ${getVal('correo')}
+Teléfono: ${getVal('telefono')}
+Fecha de nacimiento: ${getVal('nacimiento')}
+
+FORMACIÓN ACADÉMICA
+Preparatoria: ${getVal('prepa')} (${getVal('gen_prepa')})
+Universidad: ${getVal('universidad', 'Universidad Tecnológica de Coahuila')}
+Nivel: ${getVal('nivel')}
+Especialidad: ${getVal('especialidad')}
+
+TRAYECTORIA Y HABILIDADES
+Cursos: ${getVal('cursos')}
+Congresos: ${getVal('congresos')}
+Experiencia Laboral: ${getVal('empresa')} (${getVal('puesto')})
+Proyecto / Estadía: ${getVal('practica')}
+Habilidades: ${getVal('habilidades')}
+
+DOCUMENTOS ADJUNTOS
+Acta: ${getVal('doc_acta', 'Sin archivo')}
+INE: ${getVal('doc_ine', 'Sin archivo')}
+CURP: ${getVal('doc_curp', 'Sin archivo')}`;
+        }
+
+        function descargarExpedienteTXT() {
+            const texto = obtenerTextoExpediente();
+            const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const matricula = localStorage.getItem('utc_usuario') || 'Alumno';
+            a.href = url;
+            a.download = `Expediente_UTC_${matricula}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copiarExpediente() {
+            const texto = obtenerTextoExpediente();
+            navigator.clipboard.writeText(texto).then(() => {
+                const title = document.getElementById('copy-title');
+                title.innerText = "¡Copiado al portapapeles! ✓";
+                title.style.color = "#16a34a";
+                setTimeout(() => {
+                    title.innerText = "Copiar Información Completa";
+                    title.style.color = "";
+                }, 2500);
+            });
+        }
+
+        function compartirWhatsApp() {
+            const texto = encodeURIComponent(obtenerTextoExpediente());
+            window.open(`https://wa.me/?text=${texto}`, '_blank');
+        }
+
+        // Propuestas de Estadía dinámicas para TODAS las carreras UTC (sin envío a empresa)
+        const propuestasPorCarrera = {
+            "Desarrollo de Software Multiplataforma": [
+                { area: "Desarrollo Web y Móvil", titulo: "Sistema de Control de Inventarios en Tiempo Real", desc: "Creación de plataforma web progresiva con paneles de métricas y códigos QR.", req: "HTML, CSS, JS, Bases de Datos" },
+                { area: "Ingeniería de Software", titulo: "Aplicación Móvil para Gestión de Mantenimiento", desc: "App híbrida para reportes de fallas en piso de producción.", req: "APIs REST, Frontend, Git" },
+                { area: "Analítica y Datos", titulo: "Dashboard de Indicadores de Calidad (KPIs)", desc: "Automatización de reportes semanales y visualización interactiva.", req: "SQL, Python o JavaScript" }
+            ],
+            "Entornos Virtuales y Negocios Digitales": [
+                { area: "Realidad Virtual / Aumentada", titulo: "Simulador Interactivo 3D de Seguridad Industrial", desc: "Recorrido virtual de capacitación para personal de nuevo ingreso.", req: "Modelado 3D, Unity / Unreal" },
+                { area: "Comercio y Marketing Digital", titulo: "Ecosistema E-Commerce y Catálogo Interactivo", desc: "Diseño UX/UI y estrategia digital para posicionamiento comercial.", req: "Diseño UI/UX, Web, Analítica" },
+                { area: "Multimedia y Contenidos", titulo: "Plataforma de Aprendizaje Gamificado", desc: "Desarrollo de módulos visuales interactivos para capacitación interna.", req: "Animación, Diseño Digital" }
+            ],
+            "Infraestructura de Redes Digitales": [
+                { area: "Ciberseguridad y Redes", titulo: "Segmentación VLAN y Monitoreo de Red Corporativa", desc: "Optimización de tráfico, políticas de firewall y respaldo continuo.", req: "Redes LAN/WAN, Seguridad, Linux" },
+                { area: "Cloud Computing", titulo: "Migración de Servidores Locales a Nube Híbrida", desc: "Configuración de máquinas virtuales, respaldos y alta disponibilidad.", req: "Windows/Linux Server, Cloud" },
+                { area: "Soporte e Infraestructura", titulo: "Auditoría de Cableado Estructurado y Wi-Fi Industrial", desc: "Diagnóstico de cobertura y mejora de enlaces inalámbricos en planta.", req: "Protocolos TCP/IP, Routing" }
+            ],
+            "Mecatrónica / Automatización": [
+                { area: "Automatización Industrial", titulo: "Integración de Sensores y Monitoreo con PLC", desc: "Automatización de celda de ensamble y detección de fallas en línea.", req: "PLC, Neumática, Sensores" },
+                { area: "Robótica y Control", titulo: "Optimización de Ciclos en Brazo Robótico", desc: "Ajuste de trayectorias y mantenimiento preventivo automatizado.", req: "Control Eléctrico, Robótica" },
+                { area: "Industria 4.0", titulo: "Sistema IoT de Telemetría para Maquinaria", desc: "Lectura de temperatura y vibración en tiempo real para prevenir paros.", req: "Microcontroladores, Electrónica" }
+            ],
+            "Procesos Industriales": [
+                { area: "Manufactura Esbelta (Lean)", titulo: "Reducción de Tiempos Muertos mediante SMED y 5S", desc: "Balanceo de líneas de producción y estandarización de operaciones.", req: "Lean Manufacturing, Estudio de Tiempos" },
+                { area: "Control de Calidad", titulo: "Implementación de Control Estadístico de Proceso (SPC)", desc: "Análisis de defectos y mejora continua en línea de manufactura.", req: "Core Tools, Six Sigma, Excel" },
+                { area: "Logística y Cadena de Suministro", titulo: "Optimización de Flujo de Materiales en Almacén", desc: "Rediseño de layout interno y control de surtido Kanban.", req: "Logística, Planeación, MRP" }
+            ]
+        };
+
+        function cargarPropuestasEstadias() {
+            const carrera = localStorage.getItem('utc_especialidad') || 'Desarrollo de Software Multiplataforma';
+            document.getElementById('internship-banner').innerHTML = `
+                <strong>Carrera seleccionada:</strong> ${carrera}<br>
+                <span style="font-size:0.78rem;">Estas son las líneas de proyecto recomendadas para tu perfil académico:</span>
+            `;
+
+            const lista = propuestasPorCarrera[carrera] || propuestasPorCarrera["Desarrollo de Software Multiplataforma"];
+
+            document.getElementById('internships-list').innerHTML = lista.map(item => `
+                <div class="internship-card">
+                    <span class="match-badge">ÁREA: ${item.area}</span>
+                    <h4 style="font-size:0.95rem; margin-bottom:0.3rem; color:#1f2937;">${item.titulo}</h4>
+                    <p style="font-size:0.8rem; color:#6b7280; line-height:1.4;">${item.desc}</p>
+                    <span class="req-tag">🛠 Conocimientos sugeridos: ${item.req}</span>
+                </div>
+            `).join('');
         }
 
         function cargarResumen() {
@@ -659,12 +1216,16 @@
                 <div class="summary-row"><strong>Universidad / Nivel</strong>${getVal('universidad')} (${getVal('nivel')})</div>
                 <div class="summary-row"><strong>Especialidad</strong>${getVal('especialidad')}</div>
                 <div class="summary-row"><strong>Habilidades</strong>${getVal('habilidades')}</div>
-                <div class="summary-row" style="border:none;"><strong>Proyecto / Estadía</strong>${getVal('practica')}</div>
+                <div class="summary-row"><strong>Proyecto / Estadía</strong>${getVal('practica')}</div>
             `;
         }
 
-        function cerrarSesion() {
-            navigateTo('screen-login');
+        function cargarDespedida() {
+            const nombre = localStorage.getItem('utc_nombre');
+            const msg = document.getElementById('goodbye-message');
+            if (nombre) {
+                msg.innerHTML = `<strong>${nombre}</strong>, tu información y documentos quedaron guardados de forma segura en este dispositivo. Puedes regresar en cualquier momento para consultar o actualizar tu expediente estudiantil.`;
+            }
         }
     </script>
 </body>
